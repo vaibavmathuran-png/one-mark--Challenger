@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b50">
+<title>ONE MARK MASTER</title>
+<style>
+:root{--navy:#142b50;--blue:#24558a;--bg:#f3f6fb;--card:#fff;--ink:#182235;--muted:#64748b;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#142b50,#27629a);color:white;padding:26px 16px 30px}
+.wrap{max-width:900px;margin:auto;padding:0 14px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:25px}
+h1{font-size:clamp(22px,5vw,32px);margin:0}header p{margin:7px 0 0;color:#dce9fb}
+main{padding:18px 0 36px}.card{background:var(--card);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #142b5010}
+h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:650;margin:12px 0 6px}select,button{font:inherit;width:100%;border-radius:11px;padding:12px;border:1px solid #cbd5e1;background:#fff;color:var(--ink)}
+button{background:var(--navy);color:white;border:0;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#e7eef8;color:var(--navy)}button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#edf3fb;border-radius:13px;padding:13px;text-align:center;font-weight:700;color:var(--navy)}
+.question{font-weight:700;font-size:17px;line-height:1.5;margin:8px 0 12px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #dbe3ee;border-radius:11px;padding:11px;margin:8px 0;cursor:pointer}.option input{margin-top:5px;accent-color:var(--blue)}
+.feedback{padding:12px;border-radius:11px;margin-top:12px;display:none}.correct{display:block;background:#e8f7ee;color:#14532d}.wrong{display:block;background:#fff1f1;color:#991b1b}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">🎓</div><div><h1>ONE MARK MASTER</h1><p>6th – 12th Standard • Tamil Nadu Samacheer Kalvi</p></div></div>
+</div></header>
+<main class="wrap">
+ <section class="card">
+  <h2>வணக்கம்! படிக்கத் தொடங்கலாம் 👋</h2>
+  <p class="muted">வகுப்பு மற்றும் பாடத்தைத் தேர்ந்தெடுத்து ஒரு மதிப்பெண் வினாக்களைப் பயிற்சி செய்.</p>
+  <div class="layout">
+   <div><label for="classSelect">வகுப்பு</label><select id="classSelect">
+    <option>6ஆம் வகுப்பு</option><option>7ஆம் வகுப்பு</option><option>8ஆம் வகுப்பு</option><option>9ஆம் வகுப்பு</option><option>10ஆம் வகுப்பு</option><option>11ஆம் வகுப்பு</option><option selected>12ஆம் வகுப்பு</option>
+   </select></div>
+   <div><label for="subjectSelect">பாடம்</label><select id="subjectSelect">
+    <option>தமிழ்</option><option selected>ஆங்கிலம்</option><option>கணிதம்</option><option>இயற்பியல்</option><option>வேதியியல்</option><option>உயிரியல்</option><option>கணினி அறிவியல்</option><option>வரலாறு</option><option>புவியியல்</option>
+   </select></div>
+  </div>
+  <button onclick="startQuiz()">ஒரு மதிப்பெண் தேர்வைத் தொடங்கு</button>
+ </section>
+ <section class="card">
+  <h2>வகுப்புகள்</h2><div class="grid">
+   <div class="tile">6ஆம் வகுப்பு</div><div class="tile">7ஆம் வகுப்பு</div><div class="tile">8ஆம் வகுப்பு</div><div class="tile">9ஆம் வகுப்பு</div>
+   <div class="tile">10ஆம் வகுப்பு</div><div class="tile">11ஆம் வகுப்பு</div><div class="tile">12ஆம் வகுப்பு</div>
+  </div>
+ </section>
+ <section class="card" id="quizCard">
+  <h2>மாதிரி One Mark Test</h2>
+  <p class="muted" id="quizMeta">12ஆம் வகுப்பு • ஆங்கிலம் • 5 வினாக்கள்</p>
+  <div id="quizArea"><p class="muted">தேர்வைத் தொடங்கு என்பதை அழுத்து. இப்போது ஆங்கில இலக்கணத்திற்கான மாதிரி வினாக்கள் உள்ளன.</p></div>
+  <div id="result" class="feedback"></div>
+ </section>
+ <section class="card">
+  <h2>இன்னும் சேர்க்கப்பட வேண்டியவை</h2>
+  <p class="muted">இது முதல் மாதிரி வடிவம். ஒவ்வொரு வகுப்பு, பாடம், அலகுக்கும் சரிபார்க்கப்பட்ட வினா–விடைத் தொகுப்புகளை அடுத்தடுத்த கட்டங்களில் சேர்ப்போம். பாடப்புத்தக உள்ளடக்கத்தை அப்படியே நகலெடுக்காமல், சொந்தமாக உருவாக்கிய பயிற்சி வினாக்கள் மற்றும் அனுமதிக்கப்பட்ட ஆதாரங்களைப் பயன்படுத்துவோம்.</p>
+ </section>
+</main>
+<footer>ONE MARK MASTER • மாணவர்களின் பயிற்சிக்கான கல்வி இணையதளம்</footer>
+<script>
+const questions=[
+ {q:"Choose the synonym of “brave”.",o:["Cowardly","Courageous","Weak","Lazy"],a:1,e:"Brave means courageous (தைரியமான)."},
+ {q:"She _____ to school every day.",o:["go","going","goes","gone"],a:2,e:"She என்பது மூன்றாம் நபர் ஒருமை; Present Simple-ல் goes."},
+ {q:"Choose the correct article: He is _____ honest man.",o:["a","an","the","no article"],a:1,e:"Honest என்ற சொல்லில் h ஒலி வராது; எனவே an."},
+ {q:"Choose the correct preposition: She is interested _____ music.",o:["on","in","at","for"],a:1,e:"The correct phrase is “interested in”."},
+ {q:"Choose the correct question tag: She is a doctor, _____?",o:["is she?","isn't she?","does she?","doesn't she?"],a:1,e:"Positive statement-க்கு negative question tag வரும்."}
+];
+let current=0,score=0,selected=[];
+function startQuiz(){current=0;score=0;selected=[];document.getElementById('result').className='feedback';renderQuestion();document.getElementById('quizCard').scrollIntoView({behavior:'smooth'});}
+function renderQuestion(){
+ const q=questions[current];document.getElementById('quizMeta').textContent=(document.getElementById('classSelect').value)+" • "+document.getElementById('subjectSelect').value+" • வினா "+(current+1)+"/"+questions.length;
+ document.getElementById('quizArea').innerHTML=`<div class="question">${current+1}. ${q.q}</div>`+q.o.map((v,i)=>`<label class="option"><input type="radio" name="answer" value="${i}"><span>${String.fromCharCode(65+i)}. ${v}</span></label>`).join('')+`<button onclick="submitAnswer()">விடையைச் சரிபார்</button>`;
+}
+function submitAnswer(){
+ const choice=document.querySelector('input[name="answer"]:checked');if(!choice){alert('ஒரு விடையைத் தேர்ந்தெடு.');return;}
+ const q=questions[current],ok=Number(choice.value)===q.a;if(ok)score++;
+ const area=document.getElementById('quizArea');area.innerHTML+=`<div class="feedback ${ok?'correct':'wrong'}">${ok?'சரியான விடை! +1 மதிப்பெண்':'சரியான விடை: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]}<br>${q.e}</div><button onclick="nextQuestion()">${current===questions.length-1?'முடிவைப் பார்':'அடுத்த வினா'}</button>`;
+}
+function nextQuestion(){current++;if(current<questions.length){renderQuestion();return;}document.getElementById('quizMeta').textContent='தேர்வு முடிந்தது';document.getElementById('quizArea').innerHTML='';const r=document.getElementById('result');r.className='feedback correct';r.textContent=`உன் மதிப்பெண்: ${score} / ${questions.length}. தொடர்ந்து பயிற்சி செய்!`;r.scrollIntoView({behavior:'smooth'});}
+</script>
+</body></html>
